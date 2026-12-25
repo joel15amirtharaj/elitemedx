@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReceiptX — Digital Collection &amp; Receipt Book for Wholesale Agencies</title>
+  <meta name="description" content="Replace handwritten carbon receipt books with instant WhatsApp PDF & thermal receipts, smart multi-bill settlement, and fast daily reconciliation for wholesale agencies." />
+  <style>
+    :root {
+      --bg: #08111f;
+      --surface: #0f1b2e;
+      --surface-2: #15253d;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --warn: #f59e0b;
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #122645 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 17, 31, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #06101f;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name span {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .back-pill {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .back-pill:hover {
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-2), #059669);
+      color: #03150e;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 78px 0 64px;
+      text-align: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      max-width: 860px;
+      margin: 0 auto 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 42px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 20px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .stat-box span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Comparison / Benefits */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .card-muted {
+      background: rgba(15, 27, 46, 0.55);
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .list-check,
+    .list-cross {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .list-check li::before {
+      content: "✓";
+      color: var(--accent-2);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .list-cross li::before {
+      content: "✕";
+      color: #f87171;
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Interactive Safe UI Preview */
+    .preview-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .preview-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #06101f;
+      border-color: var(--accent);
+    }
+
+    .demo-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .preview-body {
+      padding: 28px;
+    }
+
+    .preview-panel {
+      display: none;
+    }
+
+    .preview-panel.active {
+      display: block;
+    }
+
+    /* Mock Phone UI */
+    .phone-preview-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .mock-phone {
+      background: #0b1424;
+      border: 2px solid #263957;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .mock-phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .mock-badge {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-2);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .mock-field {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .mock-field small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .mock-field strong {
+      font-size: 14px;
+    }
+
+    .mock-bills {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .mock-bill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .mock-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .mock-btn {
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .mock-btn.green {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .mock-btn.blue {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    /* Mock Office Desk */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: #0b1424;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kpi-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-card strong {
+      font-size: 19px;
+      color: var(--text);
+    }
+
+    .mock-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .mock-table th,
+    .mock-table td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mock-table th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .status-chip {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+
+    .status-chip.pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    /* Industries */
+    .industry-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .industry-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Demo CTA / Form */
+    .cta-box {
+      background: linear-gradient(135deg, #0f223d, #0b1729);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 22px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .demo-form {
+      background: rgba(8, 17, 31, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .demo-form label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .demo-form input,
+    .demo-form select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .demo-form input:focus,
+    .demo-form select:focus {
+      border-color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2,
+      .grid-3,
+      .phone-preview-grid,
+      .cta-box,
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">RX</div>
+        <div class="brand-name">Receipt<span>X</span></div>
+      </a>
+      <div class="nav-actions">
+        <a href="#benefits" class="nav-link">Benefits</a>
+        <a href="#preview" class="nav-link">Preview</a>
+        <a href="#workflow" class="nav-link">How It Works</a>
+        <a href="../index.html" class="back-pill">← Back to Elite MedX</a>
+        <a href="#demo" class="btn-primary">Book Live Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="pill-badge">Built for Wholesale Distributors &amp; Field Collection Teams</div>
+        <h1>Retire Handwritten Receipt Books. <span>Control Every Rupee Collected.</span></h1>
+        <p>
+          ReceiptX replaces messy paper carbon receipt books with fast mobile receipting for your line men,
+          instant WhatsApp PDF or thermal receipts for retailers, and clean daily reconciliation for owners.
+        </p>
+        <div class="hero-ctas">
+          <a
+            href="https://wa.me/918754811507?text=Hi%2C%20I%20would%20like%20a%20live%20demo%20and%20pricing%20details%20for%20ReceiptX."
+            target="_blank"
+            rel="noopener"
+            class="btn-primary"
+          >
+            Request Live Demo on WhatsApp →
+          </a>
+          <a href="#preview" class="btn-secondary">View Product Preview</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>2-Minute Tally</strong>
+            <span>Close daily cash, cheque &amp; UPI totals fast</span>
+          </div>
+          <div class="stat-box">
+            <strong>Zero Paper Loss</strong>
+            <span>Every receipt tracked with zero carbon confusion</span>
+          </div>
+          <div class="stat-box">
+            <strong>WhatsApp + Thermal</strong>
+            <span>Send PDF receipts or print slips on request</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Wholesale Agencies Switch From Paper Receipt Books</h2>
+          <p>Keep the simplicity your field staff already know — without the daily leakage, overwriting, or manual tally headaches.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-muted">
+            <h3>📕 Old Handwritten Carbon Books</h3>
+            <ul class="list-cross">
+              <li>Illegible handwriting, faded carbon copies, and lost receipt books</li>
+              <li>Line men manually splitting lump-sum payments across old invoices</li>
+              <li>Hours wasted every evening matching cash, cheques, and ERP entries</li>
+              <li>Customers dispute old part-payments weeks after paying cash</li>
+              <li>No instant visibility into route collections until staff return to office</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color: rgba(16, 185, 129, 0.35);">
+            <h3>⚡ With ReceiptX</h3>
+            <ul class="list-check">
+              <li>Clean, numbered digital receipts generated in seconds on mobile</li>
+              <li>Automatic oldest-bill-first settlement for part and full payments</li>
+              <li>Instant branded PDF shared straight to the customer's WhatsApp</li>
+              <li>Optional Bluetooth thermal slip printing whenever a party prefers paper</li>
+              <li>One-screen evening reconciliation ready for fast ERP posting</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 28px;">
+          <div class="card feature-card">
+            <div class="feature-icon">🧾</div>
+            <h3>Instant Multi-Mode Receipts</h3>
+            <p>Record Cash, Cheque (with bank &amp; cheque number), UPI, or Deductions cleanly in one tap while at the customer's counter.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Accurate Bill Settlement</h3>
+            <p>Eliminate guesswork when a retailer pays a round figure — pending bills settle cleanly in chronological order with exact balances shown.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Owner Control &amp; Accountability</h3>
+            <p>Every receipt is reviewed by the office before closing the day, keeping collector totals, cash in hand, and bank deposits 100% transparent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="container">
+        <div class="section-head">
+          <h2>See How Clean Daily Collection Looks</h2>
+          <p>Switch between the field collector mobile flow and the owner's office reconciliation desk.</p>
+        </div>
+
+        <div class="preview-shell">
+          <div class="preview-tabs">
+            <div class="tab-buttons">
+              <button type="button" class="tab-btn active" data-tab="mobile">Collector Mobile Screen</button>
+              <button type="button" class="tab-btn" data-tab="desk">Owner Evening Desk</button>
+            </div>
+            <span class="demo-tag">Sample preview using fictional agency data</span>
+          </div>
+
+          <div class="preview-body">
+            <div id="tab-mobile" class="preview-panel active">
+              <div class="phone-preview-grid">
+                <div class="mock-phone">
+                  <div class="mock-phone-top">
+                    <span>Receipt #C1-0148</span>
+                    <span class="mock-badge">SYNCED</span>
+                  </div>
+                  <div class="mock-field">
+                    <small>Retailer / Party</small>
+                    <strong>Shree Balaji Enterprises · Market Road</strong>
+                  </div>
+                  <div class="mock-field">
+                    <small>Collected Amount &amp; Mode</small>
+                    <strong>₹ 5,000.00 · CASH</strong>
+                  </div>
+                  <div class="mock-bills">
+                    <div class="mock-bill-row">
+                      <span><strong>INV-4012</strong> (12 Nov)</span>
+                      <span style="color: var(--accent-2); font-weight: 700;">₹ 3,200 · FULL</span>
+                    </div>
+                    <div class="mock-bill-row">
+                      <span><strong>INV-4058</strong> (24 Nov)</span>
+                      <span style="color: #fcd34d; font-weight: 700;">₹ 1,800 · PART</span>
+                    </div>
+                  </div>
+                  <div class="mock-actions">
+                    <div class="mock-btn green">Send WhatsApp PDF</div>
+                    <div class="mock-btn blue">Print Thermal Slip</div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 style="font-size: 24px; margin-bottom: 14px;">Built for Speed at the Shop Counter</h3>
+                  <p style="color: var(--muted); margin-bottom: 18px;">
+                    Your field staff pick the shop, enter the received amount, and ReceiptX automatically shows which pending bills are cleared — no mental math or rough paper calculation.
+                  </p>
+                  <ul class="list-check">
+                    <li>Works smoothly even in low-signal areas during morning routes</li>
+                    <li>Shares clean PDF receipts to the retailer's WhatsApp in one tap</li>
+                    <li>Pairs with portable Bluetooth thermal printers whenever paper is needed</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-desk" class="preview-panel">
+              <div class="kpi-row">
+                <div class="kpi-card">
+                  <small>Cash Collected</small>
+                  <strong>₹ 42,500.00</strong>
+                </div>
+                <div class="kpi-card">
+                  <small>Cheques (4)</small>
+                  <strong>₹ 28,900.00</strong>
+                </div>
+                <div class="kpi-card">
+                  <small>UPI / Bank</small>
+                  <strong>₹ 16,400.00</strong>
+                </div>
+                <div class="kpi-card">
+                  <small>Day Total</small>
+                  <strong style="color: var(--accent-2);">₹ 87,800.00</strong>
+                </div>
+              </div>
+
+              <div style="overflow-x: auto;">
+                <table class="mock-table">
+                  <thead>
+                    <tr>
+                      <th>Receipt No</th>
+                      <th>Staff</th>
+                      <th>Customer</th>
+                      <th>Mode</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>C1-0148</strong></td>
+                      <td>Ravi K.</td>
+                      <td>Shree Balaji Enterprises</td>
+                      <td>CASH</td>
+                      <td>₹ 5,000.00</td>
+                      <td><span class="status-chip">APPROVED</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>C1-0149</strong></td>
+                      <td>Ravi K.</td>
+                      <td>Lakshmi Traders</td>
+                      <td>CHEQUE #482910</td>
+                      <td>₹ 12,400.00</td>
+                      <td><span class="status-chip">APPROVED</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>C2-0094</strong></td>
+                      <td>Karthik M.</td>
+                      <td>Annai Mart Wholesale</td>
+                      <td>UPI</td>
+                      <td>₹ 6,200.00</td>
+                      <td><span class="status-chip pending">PENDING REVIEW</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple 3-Step Daily Routine</h2>
+          <p>Designed around how Indian wholesale agencies already operate every morning and evening.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="feature-icon">1</div>
+            <h3>Start the Day</h3>
+            <p style="color: var(--muted);">Load your daily outstanding bill statement once in the morning and assign routes or parties to each collector.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">2</div>
+            <h3>Collect on Route</h3>
+            <p style="color: var(--muted);">Collectors issue numbered receipts via WhatsApp PDF or portable thermal printer — fast, clear, and error-free.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">3</div>
+            <h3>Tally &amp; Close</h3>
+            <p style="color: var(--muted);">Review collector-wise cash, cheques, and bill settlements in minutes and enter verified totals straight into your ERP.</p>
+          </div>
+        </div>
+
+        <div class="industry-chips">
+          <div class="industry-chip">Pharma &amp; Surgical Distributors</div>
+          <div class="industry-chip">FMCG &amp; Beverage Agencies</div>
+          <div class="industry-chip">Hardware &amp; Electrical Wholesalers</div>
+          <div class="industry-chip">Agro &amp; General Stockists</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <div class="pill-badge" style="margin-bottom: 14px;">Custom Agency Plans</div>
+            <h2 style="font-size: 32px; line-height: 1.2; margin-bottom: 14px;">
+              Ready to Replace Your Paper Receipt Books?
+            </h2>
+            <p style="color: var(--muted); margin-bottom: 22px;">
+              Pricing is tailored to your agency size and number of field collectors. Book a quick 10-minute live demo on WhatsApp or call us directly.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a
+                href="https://wa.me/918754811507?text=Hi%2C%20I%20would%20like%20a%20live%20demo%20and%20pricing%20details%20for%20ReceiptX."
+                target="_blank"
+                rel="noopener"
+                class="btn-primary"
+              >
+                WhatsApp: 8754811507 →
+              </a>
+              <a href="tel:+918754811507" class="btn-secondary">Call 8754811507</a>
+            </div>
+          </div>
+
+          <form id="demoForm" class="demo-form">
+            <h3 style="font-size: 18px; margin-bottom: 4px;">Request Callback &amp; Demo</h3>
+            <div>
+              <label for="agencyName">Agency / Business Name</label>
+              <input id="agencyName" type="text" placeholder="e.g. Sri Ganesh Agencies" required />
+            </div>
+            <div>
+              <label for="city">City / State</label>
+              <input id="city" type="text" placeholder="e.g. Salem, Tamil Nadu" required />
+            </div>
+            <div>
+              <label for="collectors">Number of Field Collectors</label>
+              <select id="collectors">
+                <option value="1-2 Collectors">1–2 Collectors</option>
+                <option value="3-5 Collectors">3–5 Collectors</option>
+                <option value="6+ Collectors">6+ Collectors</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 4px;">
+              Send Demo Request on WhatsApp →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span><strong>ReceiptX</strong> — Digital Collection &amp; Receipt Book for Wholesale Agencies</span>
+      <div style="display: flex; gap: 18px; align-items: center;">
+        <a href="https://wa.me/918754811507" target="_blank" rel="noopener" style="color: var(--muted); text-decoration: none;">WhatsApp Support</a>
+        <a href="../index.html" style="color: var(--accent); text-decoration: none;">← Back to Elite MedX</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Safe preview tab switcher
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.preview-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = document.getElementById('tab-' + target);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    // Demo callback -> pre-filled WhatsApp inquiry
+    document.getElementById('demoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const agency = document.getElementById('agencyName').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const collectors = document.getElementById('collectors').value;
+      const msg =
+        'Hi, I would like a live demo & pricing for ReceiptX.\n' +
+        'Agency: ' + agency + '\n' +
+        'Location: ' + city + '\n' +
+        'Team Size: ' + collectors;
+      window.open('https://wa.me/918754811507?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
