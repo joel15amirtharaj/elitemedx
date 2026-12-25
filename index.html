@@ -71,7 +71,7 @@
         .contact-info {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 18px;
         }
 
         .phone {
@@ -83,11 +83,33 @@
             font-size: 18px;
         }
 
+        .app-launch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #2c5aa0, #1f427a);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(44, 90, 160, 0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+        }
+
+        .app-launch-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(44, 90, 160, 0.35);
+        }
+
         /* Navigation */
         nav ul {
             list-style: none;
             display: flex;
-            gap: 30px;
+            align-items: center;
+            gap: 28px;
         }
 
         nav a {
@@ -185,6 +207,24 @@
         .service-card p {
             color: #666;
             line-height: 1.8;
+        }
+
+        .service-link-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 10px 20px;
+            border-radius: 6px;
+            background: #2c5aa0;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .service-link-btn:hover {
+            background: #1f427a;
+            transform: translateY(-2px);
         }
 
         /* About Section */
@@ -354,7 +394,11 @@
         @media (max-width: 768px) {
             .header-content {
                 flex-direction: column;
-                gap: 20px;
+                gap: 14px;
+            }
+
+            .hero {
+                padding-top: 200px;
             }
 
             .hero h1 {
@@ -371,7 +415,8 @@
             }
 
             nav ul {
-                flex-direction: column;
+                flex-wrap: wrap;
+                justify-content: center;
                 gap: 15px;
             }
 
@@ -398,6 +443,7 @@
                     </ul>
                 </nav>
                 <div class="contact-info">
+                    <a href="./receiptx/index.html" class="app-launch-btn">ReceiptX App →</a>
                     <div class="phone">
                         <span>📞</span>
                         <span>8754811507</span>
@@ -436,8 +482,9 @@
                 </div>
                 <div class="service-card">
                     <div class="service-icon">🤖</div>
-                    <h3>AI Automations for Pharmacies</h3>
-                    <p>Advanced AI-powered automation solutions for pharmacies to streamline operations, inventory management, and customer service.</p>
+                    <h3>AI Automations &amp; Software</h3>
+                    <p>Advanced automation solutions for pharmacies and wholesale distributors to streamline operations, collections, and daily workflows.</p>
+                    <a href="./receiptx/index.html" class="service-link-btn">Explore ReceiptX App →</a>
                 </div>
             </div>
         </div>
@@ -526,6 +573,7 @@
                         <li><a href="#services" style="color: #ccc; text-decoration: none;">Services</a></li>
                         <li><a href="#about" style="color: #ccc; text-decoration: none;">About</a></li>
                         <li><a href="#contact" style="color: #ccc; text-decoration: none;">Contact</a></li>
+                        <li><a href="./receiptx/index.html" style="color: #7eb6ff; text-decoration: none; font-weight: bold;">ReceiptX App</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
